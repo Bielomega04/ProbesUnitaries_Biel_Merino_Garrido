@@ -16,15 +16,12 @@ public class DictionaryImpl implements Dictionary {
     }
 
     @Override
-    public void addDefinition(String word, String definition) throws InvalidEntryException {
-        if(word == null || word.trim().isEmpty() || definition == null || definition.trim().isEmpty()){
+    public void addDefinition(String word, String newDefinition) throws InvalidEntryException {
+        if(word == null || word.trim().isEmpty() || newDefinition == null || newDefinition.trim().isEmpty()){
             throw new InvalidEntryException("Word or definitions is null or empty");
         }
-        List<String> definitions = this.myDictionary.get(word);
-        if(definition == null){
-            this.myDictionary.put(word, definitions);
-        }
-        definitions.add(definition);
+        List<String> definitions = this.myDictionary.computeIfAbsent(word, k -> new ArrayList<>());
+        definitions.add(newDefinition);
     }
 
     @Override
